@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fx_canvas">#0F1013</color>
+    <color name="fx_surface">#16171C</color>
+    <color name="fx_surface_dark">#121317</color>
+    <color name="fx_control_bg">#1D1F25</color>
+    <color name="fx_border">#25272F</color>
+    <color name="fx_ink">#F3F4F6</color>
+    <color name="fx_ink_muted">#8E95A4</color>
+    <color name="fx_accent">#E63946</color>
+</resources>

@@ -1,8 +1,0 @@
-OpenFx v1.0 by Defunct Studios
-Based on concepts and open-source DSP architecture from FxSound (FxSound LLC)
-Original repository: https://github.com/fxsound2/fxsound-app
-Original license: GNU Affero General Public License v3.0 (AGPL-3.0)
-
-OpenFx Android Go port includes dual-backend DSP processing:
-- Android 9+ (API 28+): android.media.audiofx.DynamicsProcessing
-- Android 5.0–8.1 Go (API 21–27): android.media.audiofx.Equalizer + BassBoost + Virtualizer

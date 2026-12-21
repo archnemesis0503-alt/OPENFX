@@ -1,0 +1,79 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.fxsound.nativeapp'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.openfx.mobile"
+        // minSdk 21 supports Android 5.0+ and every Android Go Edition (8.1 Go – 15 Go)
+        minSdk 21
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+
+        // Only include English strings to keep APK footprint minimal for Android Go
+        resourceConfigurations += ["en"]
+
+        resValue "string", "app_author", "Defunct Studios"
+        resValue "string", "app_version", "1.0"
+        resValue "string", "app_license", "AGPL-3.0"
+    }
+
+    // Per-ABI APKs keep download size ultra-small for 32-bit Android Go (armeabi-v7a) devices
+    splits {
+        abi {
+            enable true
+            reset()
+            include 'armeabi-v7a', 'arm64-v8a', 'x86_64'
+            universalApk true
+        }
+    }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix ".debug"
+            debuggable true
+            minifyEnabled false
+        }
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // Use debug signing fallback for local sideload testing unless a release keystore is configured
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+
+    packaging {
+        resources {
+            excludes += [
+                'META-INF/*.kotlin_module',
+                'META-INF/LICENSE*',
+                'META-INF/NOTICE*',
+                'META-INF/AL2.0',
+                'META-INF/LGPL2.1'
+            ]
+        }
+    }
+}
+
+dependencies {
+    // Align Kotlin stdlib artifacts so appcompat:1.7.0 never conflicts with transitive jdk7/jdk8 1.6.21
+    implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22')
+
+    // Lean native Android SDK architecture — only core AppCompat (supports API 21+)
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+}

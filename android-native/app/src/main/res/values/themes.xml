@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.FxSoundNative" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/fx_canvas</item>
+        <item name="android:statusBarColor">@color/fx_surface</item>
+        <item name="android:navigationBarColor">@color/fx_surface</item>
+        <item name="colorAccent">@color/fx_accent</item>
+    </style>
+</resources>

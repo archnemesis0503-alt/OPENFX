@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fx_canvas"
+    android:orientation="vertical">
+
+    <!-- Top FxSound Header Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:background="@color/fx_surface"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp">
+
+        <ImageButton
+            android:id="@+id/btn_power"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:contentDescription="Toggle OpenFx enhancement"
+            android:padding="10dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_power" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="18dp"
+                    android:layout_marginEnd="6dp"
+                    android:contentDescription="OpenFx red waveform logo"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_openfx_logo" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="OpenFx"
+                    android:textColor="@color/fx_ink"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/text_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Enhanced"
+                android:textColor="@color/fx_accent"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <Spinner
+            android:id="@+id/spinner_preset"
+            android:layout_width="150dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_control"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:popupBackground="@color/fx_surface" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/fx_border" />
+
+    <!-- Full-Width Spectrum Analyzer & Live EQ Curve -->
+    <com.fxsound.nativeapp.ui.SpectrumView
+        android:id="@+id/spectrum_view"
+        android:layout_width="match_parent"
+        android:layout_height="196dp" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/fx_border" />
+
+    <!-- Tab Strip: Effects vs 9-Band Equalizer -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:background="@color/fx_surface"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/tab_effects"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:text="Effects"
+            android:textAllCaps="false"
+            android:textColor="@color/fx_accent"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="10dp"
+            android:background="@color/fx_border" />
+
+        <Button
+            android:id="@+id/tab_eq"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:text="Equalizer"
+            android:textAllCaps="false"
+            android:textColor="@color/fx_ink_muted"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/fx_border" />
+
+    <!-- Main Fader Deck (Populated programmatically with VerticalFaderView) -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/fx_surface"
+        android:paddingStart="8dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="12dp">
+
+        <LinearLayout
+            android:id="@+id/container_effects"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal" />
+
+        <LinearLayout
+            android:id="@+id/container_eq"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/fx_border" />
+
+    <!-- Bottom Controls & Real Hardware Latency Strip -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/fx_surface_dark"
+        android:orientation="vertical"
+        android:paddingStart="14dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="14dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btn_import_fac"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_control"
+                android:text="Import .fac Preset"
+                android:textAllCaps="false"
+                android:textColor="@color/fx_accent"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btn_save_preset"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_control"
+                android:text="Save Preset"
+                android:textAllCaps="false"
+                android:textColor="@color/fx_ink"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btn_auto_gain"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_control"
+                android:text="Auto Gain: On"
+                android:textAllCaps="false"
+                android:textColor="@color/fx_ink"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btn_perf"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_control"
+                android:text="Perf: 1×"
+                android:textAllCaps="false"
+                android:textColor="@color/fx_ink"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btn_reset"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_control"
+                android:text="Reset Flat"
+                android:textAllCaps="false"
+                android:textColor="@color/fx_ink_muted"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/text_hardware_info"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:fontFamily="monospace"
+            android:gravity="center"
+            android:text="48.0 kHz · Android Go Ready"
+            android:textColor="@color/fx_ink_muted"
+            android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/text_attribution"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center"
+            android:text="@string/app_attribution"
+            android:textColor="#6E7482"
+            android:textSize="10sp" />
+    </LinearLayout>
+</LinearLayout>

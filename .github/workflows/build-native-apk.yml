@@ -14,31 +14,47 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Java 17 (Temurin)
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Ensure Android SDK 35 is installed
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          if [ -z "$SDK_ROOT" ]; then
+            echo "ANDROID_HOME not set on runner"
+            exit 1
+          fi
+          yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Setup Gradle 8.11.1
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v5
         with:
           gradle-version: '8.11.1'
 
-      - name: Build Debug & Release APKs
-        working-directory: android-native
-        run: gradle assembleDebug assembleRelease
+      - name: Locate android-native and build APKs
+        run: |
+          if [ -f "android-native/settings.gradle" ]; then
+            cd android-native
+          elif [ -f "settings.gradle" ]; then
+            echo "Building from repo root"
+          else
+            echo "Could not find settings.gradle. Repo contents:"
+            ls -la
+            exit 1
+          fi
+          gradle assembleDebug assembleRelease --stacktrace
 
       - name: Upload OpenFx APKs
         uses: actions/upload-artifact@v4
         with:
           name: OpenFx-Android-APKs
           path: |
-            android-native/app/build/outputs/apk/debug/*.apk
-            android-native/app/build/outputs/apk/release/*.apk
+            **/app/build/outputs/apk/debug/*.apk
+            **/app/build/outputs/apk/release/*.apk
           retention-days: 30
